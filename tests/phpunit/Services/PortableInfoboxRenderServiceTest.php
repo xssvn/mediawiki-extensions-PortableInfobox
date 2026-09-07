@@ -75,8 +75,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
 					</aside>',
 				'description' => 'Only title',
 				'accentColor' => '',
@@ -93,8 +93,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title" style="background-color:#FFF;color:#000;">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background" style="background-color:#FFF;color:#000;">Test Title</h2>
 					</aside>',
 				'description' => 'Only title with custom colors',
 				'accentColor' => '#FFF',
@@ -120,8 +120,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<figure class="pi-item pi-media pi-image">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<figure class="pi-item pi-image">
 							<a href="http://image.jpg" class="image image-thumbnail" title="image alt">
 								<img src="http://thumbnail.jpg" srcset="http://thumbnail.jpg 1x, http://thumbnail2x.jpg 2x"
 									class="pi-image-thumbnail" alt="image alt" width="400" height="200"/>
@@ -149,7 +149,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<figure class="pi-item pi-media pi-video">
 							<a href="http://image.jpg" class="video" title="image alt">
 								<video src="http://image.jpg" class="pi-video-player" controls="true"
@@ -172,7 +172,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<nav class="pi-navigation pi-item-spacing pi-secondary-background pi-secondary-font">navigation value</nav>
 					</aside>',
 				'description' => 'navigation only',
@@ -191,7 +191,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<div class="pi-item pi-data pi-item-spacing pi-border-color">
 							<h3 class="pi-data-label pi-secondary-font">test label</h3>
 							<div class="pi-data-value pi-font">test value</div>
@@ -237,9 +237,9 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
-						<figure class="pi-item pi-media pi-image">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
+						<figure class="pi-item pi-image">
 							<a href="http://image.jpg" class="image image-thumbnail" title="image alt">
 								<img src="http://thumbnail.jpg" srcset="http://thumbnail.jpg 1x, http://thumbnail2x.jpg 2x"
 									class="pi-image-thumbnail" alt="image alt" width="400" height="200"/>
@@ -278,8 +278,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
 						<div class="pi-item pi-data pi-item-spacing pi-border-color">
 							<h3 class="pi-data-label pi-secondary-font">test label</h3>
 							<div class="pi-data-value pi-font">test value</div>
@@ -308,8 +308,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
 						<div class="pi-item pi-data pi-item-spacing pi-border-color" data-item-name="testname">
 							<h3 class="pi-data-label pi-secondary-font">test label</h3>
 							<div class="pi-data-value pi-font">test value</div>
@@ -366,8 +366,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
 						<section class="pi-item pi-group pi-border-color">
 							<h2 class="pi-item pi-header pi-secondary-font pi-item-spacing pi-secondary-background">Test Header</h2>
 							<div class="pi-item pi-data pi-item-spacing pi-border-color" data-item-name="dataname">
@@ -431,8 +431,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title" style="background-color:#FFF;color:#000;">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background" style="background-color:#FFF;color:#000;">Test Title</h2>
 						<section class="pi-item pi-group pi-border-color">
 							<h2 class="pi-item pi-header pi-secondary-font pi-item-spacing pi-secondary-background" style="background-color:#FFF;color:#000;">Test Header</h2>
 							<div class="pi-item pi-data pi-item-spacing pi-border-color">
@@ -489,7 +489,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<table class="pi-horizontal-group">
 								<caption class="pi-header pi-secondary-font pi-secondary-background pi-item-spacing">Test header</caption>
@@ -544,7 +544,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<table class="pi-horizontal-group pi-horizontal-group-no-labels">
 								<tbody>
@@ -570,7 +570,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<nav class="pi-navigation pi-item-spacing pi-secondary-background pi-secondary-font">
 							<p>Links</p>
 						</nav>
@@ -612,7 +612,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<table class="pi-horizontal-group">
 								<thead>
@@ -674,7 +674,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<table class="pi-horizontal-group">
 								<caption class="pi-header pi-secondary-font pi-secondary-background pi-item-spacing">test header</caption>
@@ -729,7 +729,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<table class="pi-horizontal-group pi-horizontal-group-no-labels">
 								<tbody>
@@ -814,7 +814,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -902,7 +902,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -955,7 +955,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 					  <section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1007,7 +1007,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 					  <section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1061,7 +1061,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1126,7 +1126,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1238,7 +1238,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1352,7 +1352,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1433,7 +1433,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1506,7 +1506,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1593,7 +1593,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
@@ -1605,7 +1605,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 									<div class="pi-smart-data-value pi-data-value pi-font pi-item-spacing" style="width: 50%">test value 2</div>
 								 </section>
 							</section>
-							<h2 class="pi-item pi-item-spacing pi-title">title value</h2>
+							<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">title value</h2>
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
 									<h3 class="pi-smart-data-label pi-data-label pi-secondary-font pi-item-spacing" style="width: 100%">Test 3</h3>
@@ -1686,7 +1686,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
 						<section class="pi-item pi-group pi-border-color">
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-body">
@@ -1694,7 +1694,7 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 									<div class="pi-smart-data-value pi-data-value pi-font pi-item-spacing" style="width: 50%">test value 2</div>
 								</section>
 							</section>
-							<h2 class="pi-item pi-item-spacing pi-title">title value</h2>
+							<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">title value</h2>
 							<section class="pi-item pi-smart-group pi-border-color">
 								<section class="pi-smart-group-head">
 									<h3 class="pi-smart-data-label pi-data-label pi-secondary-font pi-item-spacing" style="width: 50%"></h3>
@@ -1754,23 +1754,29 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
-						<div class="pi-media-collection" data-source="src" data-item-name="img">
-							<ul class="pi-media-collection-tabs">
-								<li class="pi-tab-link pi-item-spacing current" data-pi-tab="pi-tab-1">caption</li>
-								<li class="pi-tab-link pi-item-spacing" data-pi-tab="pi-tab-2">caption</li>
-							</ul>
-							<div class="pi-media-collection-tab-content current" id="pi-tab-1">
-								<figure class="pi-item pi-media pi-image" data-source="src" data-item-name="img">
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
+						<div class="pi-image-collection pi-media-collection wds-tabber" data-source="src" data-item-name="img">
+							<div class="wds-tabs__wrapper"><div class="wds-tabs__arrow-left"></div>
+								<ul class="wds-tabs" role="tablist">
+									<li class="wds-tabs__tab wds-is-current" tabindex="0" aria-selected="true" data-pi-tab="pi-tab-1" data-item-name="img">
+										<div class="wds-tabs__tab-label">caption</div>
+									</li>
+									<li class="wds-tabs__tab" tabindex="0" aria-selected="false" data-pi-tab="pi-tab-2" data-item-name="img">
+										<div class="wds-tabs__tab-label">caption</div>
+									</li>
+								</ul>
+							<div class="wds-tabs__arrow-right"></div></div>
+							<div class="wds-tab__content wds-is-current" id="pi-tab-1" data-item-name="img">
+								<figure class="pi-item pi-image" data-source="src" data-item-name="img">
 									<a href="http://image.jpg" class="image image-thumbnail" title="image alt">
 										<img src="http://thumbnail.jpg" srcset="http://thumbnail.jpg 1x, http://thumbnail2x.jpg 2x"
 											class="pi-image-thumbnail" alt="image alt" width="400" height="200"/>
 									</a>
 								</figure>
 							</div>
-							<div class="pi-media-collection-tab-content" id="pi-tab-2">
-								<figure class="pi-item pi-media pi-image" data-source="src" data-item-name="img">
+							<div class="wds-tab__content" id="pi-tab-2" data-item-name="img">
+								<figure class="pi-item pi-image" data-source="src" data-item-name="img">
 									<a href="http://image.jpg" class="image image-thumbnail" title="image alt">
 										<img src="http://thumbnail.jpg" srcset="http://thumbnail.jpg 1x, http://thumbnail2x.jpg 2x"
 											class="pi-image-thumbnail" alt="image alt" width="400" height="200"/>
@@ -1831,8 +1837,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
 						<section class="pi-item pi-group pi-border-color pi-collapse pi-collapse-open">
 							<h2 class="pi-item pi-header pi-secondary-font pi-item-spacing pi-secondary-background">Test Header</h2>
 							<div class="pi-item pi-data pi-item-spacing pi-border-color">
@@ -1896,8 +1902,8 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						]
 					]
 				],
-				'output' => '<aside class="portable-infobox noexcerpt searchaux pi-background">
-						<h2 class="pi-item pi-item-spacing pi-title">Test Title</h2>
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<h2 class="pi-item pi-item-spacing pi-title pi-secondary-background">Test Title</h2>
 						<section class="pi-item pi-group pi-border-color pi-collapse pi-collapse-closed">
 							<h2 class="pi-item pi-header pi-secondary-font pi-item-spacing pi-secondary-background" data-item-name="header">Test Header</h2>
 							<div class="pi-item pi-data pi-item-spacing pi-border-color">
@@ -1911,6 +1917,88 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 						</section>
 					</aside>',
 				'description' => 'Infobox with title, collapsed group with header and two key-value pairs',
+				'accentColor' => '',
+				'accentColorText' => ''
+			],
+			[
+				'input' => [
+					[
+						'type' => 'panel',
+						'data' => [
+							'value' => [
+								[
+									'type' => 'section',
+									'data' => [
+										'label' => 'Tab 1',
+										'item-name' => null,
+										'value' => [
+											[
+												'type' => 'data',
+												'data' => [
+													'label' => 'label 1',
+													'value' => 'value 1',
+													'source' => null,
+													'item-name' => null,
+													'inlineStyles' => null,
+													'cssClasses' => null
+												]
+											]
+										]
+									]
+								],
+								[
+									'type' => 'section',
+									'data' => [
+										'label' => 'Tab 2',
+										'item-name' => null,
+										'value' => [
+											[
+												'type' => 'data',
+												'data' => [
+													'label' => 'label 2',
+													'value' => 'value 2',
+													'source' => null,
+													'item-name' => null,
+													'inlineStyles' => null,
+													'cssClasses' => null
+												]
+											]
+										]
+									]
+								]
+							],
+							'collapse' => null,
+							'item-name' => null
+						]
+					]
+				],
+				'output' => '<aside role="region" class="portable-infobox pi-background pi-border-color">
+						<section class="pi-item pi-panel pi-border-color wds-tabber">
+							<div class="wds-tabs__wrapper"><div class="wds-tabs__arrow-left"></div>
+								<ul class="wds-tabs" role="tablist">
+									<li class="wds-tabs__tab wds-is-current" tabindex="0" aria-selected="true">
+										<div class="wds-tabs__tab-label">Tab 1</div>
+									</li>
+									<li class="wds-tabs__tab" tabindex="0" aria-selected="false">
+										<div class="wds-tabs__tab-label">Tab 2</div>
+									</li>
+								</ul>
+							<div class="wds-tabs__arrow-right"></div></div>
+							<div class="wds-tab__content wds-is-current">
+								<div class="pi-item pi-data pi-item-spacing pi-border-color">
+									<h3 class="pi-data-label pi-secondary-font">label 1</h3>
+									<div class="pi-data-value pi-font">value 1</div>
+								</div>
+							</div>
+							<div class="wds-tab__content">
+								<div class="pi-item pi-data pi-item-spacing pi-border-color">
+									<h3 class="pi-data-label pi-secondary-font">label 2</h3>
+									<div class="pi-data-value pi-font">value 2</div>
+								</div>
+							</div>
+						</section>
+					</aside>',
+				'description' => 'Infobox with panel with two tabs',
 				'accentColor' => '',
 				'accentColorText' => ''
 			]

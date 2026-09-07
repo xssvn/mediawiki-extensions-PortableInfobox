@@ -1,10 +1,16 @@
-<div class="pi-media-collection" {{#if source}} data-source="{{source}}"{{/if}}{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
-	<ul class="pi-media-collection-tabs">
-		{{#each images}}<li class="pi-tab-link pi-item-spacing{{#if isFirst}} current{{/if}}" data-pi-tab="pi-tab-{{ref}}">{{{caption}}}</li>{{/each}}
-	</ul>
+<div class="pi-image-collection pi-media-collection wds-tabber"{{#if source}} data-source="{{source}}"{{/if}}{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+	<div class="wds-tabs__wrapper"><div class="wds-tabs__arrow-left"></div>
+		<ul class="wds-tabs" role="tablist">
+			{{#each images}}
+				<li class="wds-tabs__tab{{#if isFirst}} wds-is-current{{/if}}" tabindex="0"{{#if isFirst}} aria-selected="true"{{else}} aria-selected="false"{{/if}} data-pi-tab="pi-tab-{{ref}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+					<div class="wds-tabs__tab-label">{{{caption}}}</div>
+				</li>
+			{{/each}}
+		</ul>
+	<div class="wds-tabs__arrow-right"></div></div>
 	{{#each images}}
-		<div class="pi-media-collection-tab-content{{#if isFirst}} current{{/if}}" id="pi-tab-{{ref}}">
-			<figure class="pi-item pi-media{{#if isImage}} pi-image{{/if}}{{#if isVideo}} pi-video{{/if}}{{#if isAudio}} pi-audio{{/if}}"{{#if source}} data-source="{{source}}"{{/if}}{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+		<div class="wds-tab__content{{#if isFirst}} wds-is-current{{/if}}" id="pi-tab-{{ref}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+			<figure class="pi-item{{#if isImage}} pi-image{{/if}}{{#if isVideo}} pi-video pi-media{{/if}}{{#if isAudio}} pi-audio pi-media{{/if}}"{{#if source}} data-source="{{source}}"{{/if}}{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
 				<a href="{{url}}" class="{{#if isImage}}image image-thumbnail{{/if}}{{#if isVideo}}video{{/if}}{{#if isAudio}}audio{{/if}}" title="{{alt}}">
 					{{#if isImage}}<img src="{{thumbnail}}" srcset="{{thumbnail}} 1x, {{thumbnail2x}} 2x" class="pi-image-thumbnail" alt="{{alt}}" width="{{{width}}}" height="{{{height}}}"/>
 					{{else}}{{#if isVideo}}<video src="{{url}}" class="pi-video-player" controls="true" controlsList="nodownload" preload="metadata">{{alt}}</video>

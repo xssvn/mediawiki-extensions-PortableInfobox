@@ -35,6 +35,15 @@
 		},
 		"PortableInfoboxUseFileDescriptionPage": {
 			"value": false
+		},
+		"PortableInfoboxDefaultTheme": {
+			"value": "wikia"
+		},
+		"PortableInfoboxAddSearchAux": {
+			"value": false
+		},
+		"PortableInfoboxAddNoExcerpt": {
+			"value": false
 		}
 	},
 	"MessagesDirs": {

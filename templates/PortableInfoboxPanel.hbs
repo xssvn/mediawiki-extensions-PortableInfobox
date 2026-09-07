@@ -1,21 +1,19 @@
-<section class="pi-item pi-panel pi-border-color{{#if cssClasses}} {{{cssClasses}}}{{/if}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+<section class="pi-item pi-panel pi-border-color wds-tabber{{#if cssClasses}} {{{cssClasses}}}{{/if}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
 	{{{header}}}
 	{{#if shouldShowToggles}}
-		<div class="pi-panel-scroll-wrapper">
-			<ul class="pi-section-navigation">
+		<div class="wds-tabs__wrapper"><div class="wds-tabs__arrow-left"></div>
+			<ul class="wds-tabs" role="tablist">
 				{{#each sections}}
-					<li class="pi-section-tab pi-item-spacing{{#if active}} pi-section-active{{/if}}" data-ref="{{index}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
-						<div class="pi-section-label">{{#if label}}{{{label}}}{{else}}{{index}}{{/if}}</div>
+					<li class="wds-tabs__tab{{#if active}} wds-is-current{{/if}}" tabindex="0"{{#if active}} aria-selected="true"{{else}} aria-selected="false"{{/if}}{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+						<div class="wds-tabs__tab-label">{{#if label}}{{{label}}}{{else}}{{index}}{{/if}}</div>
 					</li>
 				{{/each}}
 			</ul>
-		</div>
+		<div class="wds-tabs__arrow-right"></div></div>
 	{{/if}}
-	<div class="pi-section-contents">
-		{{#each sections}}
-			<div class="pi-section-content{{#if active}} pi-section-active{{/if}}" data-ref="{{index}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
-				{{{content}}}
-			</div>
-		{{/each}}
-	</div>
+	{{#each sections}}
+		<div class="wds-tab__content{{#if active}} wds-is-current{{/if}}"{{#if item-name}} data-item-name="{{item-name}}"{{/if}}>
+			{{{content}}}
+		</div>
+	{{/each}}
 </section>

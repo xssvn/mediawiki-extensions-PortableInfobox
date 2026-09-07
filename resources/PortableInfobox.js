@@ -1,79 +1,154 @@
 (function (window, $) {
 	'use strict';
 
-	var MediaCollection = {
-		init: function($content) {
-			var $mediaCollections = $content.find('.pi-media-collection');
+	function activateTab($tab) {
+		var $tabsList = $tab.closest('.wds-tabs, .pi-section-navigation, .pi-media-collection-tabs'),
+			$wrapper = $tabsList.closest('.wds-tabs__wrapper, .pi-panel-scroll-wrapper, .pi-media-collection'),
+			$tabber = $wrapper.parent(),
+			index = $tab.index(),
+			tabId = $tab.attr('data-pi-tab'),
+			dataRef = $tab.attr('data-ref');
 
-			$mediaCollections.each( function( index ) {
-				var $collection = $mediaCollections.eq(index),
-					$tabs = $collection.find('ul.pi-media-collection-tabs li'),
-					$tabContent = $collection.find('.pi-media-collection-tab-content');
+		$tabsList.children()
+			.removeClass('wds-is-current pi-section-active current')
+			.attr('aria-selected', 'false');
 
-				$tabs.click( function() {
-					var $target = $(this),
-						tabId = $target.attr('data-pi-tab');
+		$tab
+			.addClass('wds-is-current pi-section-active current')
+			.attr('aria-selected', 'true');
 
-					$tabs.removeClass('current');
-					$tabContent.removeClass('current');
-
-					$target.addClass('current');
-					$collection.find('#' + tabId).addClass('current');
-				});
-			});
+		var $contents = $tabber.children('.wds-tab__content, .pi-section-content, .pi-media-collection-tab-content');
+		if (!$contents.length) {
+			$contents = $tabber.find('.pi-section-contents').children('.pi-section-content');
 		}
-	};
 
-	var CollapsibleGroup = {
-		init: function($content) {
-			var $collapsibleGroups = $content.find('.pi-collapse');
+		$contents.removeClass('wds-is-current pi-section-active current');
 
-			$collapsibleGroups.each( function( index ) {
-				var $group = $collapsibleGroups.eq(index),
-					$header = $group.find('.pi-header:first');
-
-				$header.click( function() {
-					$group.toggleClass('pi-collapse-closed');
-
-					// SUS-3245: lazy-load any images in the un-collapsed section
-					$(window).trigger('scroll');
-				});
-			});
+		var $targetContent;
+		if (tabId) {
+			$targetContent = $tabber.find('#' + tabId);
 		}
-	};
+		if (!$targetContent || !$targetContent.length) {
+			if (dataRef !== undefined && dataRef !== false) {
+				$targetContent = $contents.filter('[data-ref="' + dataRef + '"]');
+			}
+		}
+		if (!$targetContent || !$targetContent.length) {
+			$targetContent = $contents.eq(index);
+		}
 
-	var Panel = {
-		init: function($content) {
-			var $panels = $content.find('.pi-panel');
+		$targetContent.addClass('wds-is-current pi-section-active current');
 
-			$panels.each( function( index ) {
-				var $panel = $panels.eq(index),
-					$toggles = $panel.find('.pi-section-navigation');
+		// lazy-loaded images in the newly visible tab only load on scroll
+		$(window).trigger('scroll');
+	}
 
-                $toggles.on('click', function(e) {
-					var toggle = e.target.closest('.pi-section-tab');
+	function updateTabArrows(wrapper) {
+		var tabs = wrapper.querySelector('.wds-tabs'),
+			left = wrapper.querySelector('.wds-tabs__arrow-left'),
+			right = wrapper.querySelector('.wds-tabs__arrow-right'),
+			overflow;
 
-					if (toggle !== null) {
-						var $newActiveToggle = $(toggle),
-							newRef = $newActiveToggle.attr('data-ref'),
-							$oldActiveToggle = $toggles.find('.pi-section-active'),
-							$oldActiveContent = $panel.find('.pi-section-content.pi-section-active'),
-							$newActiveContent = $panel.find('.pi-section-content[data-ref=' + newRef + ']');
+		if (!tabs || !left || !right) {
+			return;
+		}
 
-						$oldActiveToggle.removeClass('pi-section-active');
-						$oldActiveContent.removeClass('pi-section-active');
+		overflow = tabs.scrollWidth > tabs.clientWidth + 1;
+		if (overflow !== wrapper.classList.contains('wds-is-scrollable')) {
+			wrapper.classList.toggle('wds-is-scrollable', overflow);
+			overflow = tabs.scrollWidth > tabs.clientWidth + 1;
+			wrapper.classList.toggle('wds-is-scrollable', overflow);
+		}
 
-						$newActiveToggle.addClass('pi-section-active');
-						$newActiveContent.addClass('pi-section-active');
-					}
-				});
-			}.bind(this));
-		},
-	};
+		left.classList.toggle('wds-is-disabled', !overflow || tabs.scrollLeft <= 1);
+		right.classList.toggle(
+			'wds-is-disabled',
+			!overflow || tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 1
+		);
+	}
 
-	mw.hook('wikipage.content').add(function($content) {
-		MediaCollection.init($content);
-		CollapsibleGroup.init($content);
-		Panel.init($content);
+	function initTabArrows(wrapper) {
+		var tabs;
+
+		if (wrapper.dataset.piTabsInit) {
+			updateTabArrows(wrapper);
+			return;
+		}
+
+		tabs = wrapper.querySelector('.wds-tabs');
+		if (!tabs) {
+			return;
+		}
+
+		wrapper.dataset.piTabsInit = '1';
+		updateTabArrows(wrapper);
+
+		tabs.addEventListener('scroll', function () {
+			updateTabArrows(wrapper);
+		});
+
+		if (window.ResizeObserver) {
+			new ResizeObserver(function () {
+				updateTabArrows(wrapper);
+			}).observe(wrapper);
+		}
+	}
+
+	function init($content) {
+		$content.on(
+			'click',
+			'.portable-infobox .wds-tabs__tab, .portable-infobox .pi-section-tab, .portable-infobox .pi-tab-link',
+			function (e) {
+				e.preventDefault();
+				activateTab($(this));
+			}
+		);
+
+		$content.on(
+			'keydown',
+			'.portable-infobox .wds-tabs__tab, .portable-infobox .pi-section-tab, .portable-infobox .pi-tab-link',
+			function (e) {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					activateTab($(this));
+				}
+			}
+		);
+
+		$content.find('.portable-infobox .wds-tabs__wrapper').each(function () {
+			initTabArrows(this);
+		});
+
+		$content.on('click', '.portable-infobox .wds-tabs__arrow-left', function () {
+			var tabsEl = $(this).siblings('.wds-tabs')[0];
+			if (tabsEl) {
+				if (tabsEl.scrollBy) {
+					tabsEl.scrollBy({ left: -100, behavior: 'smooth' });
+				} else {
+					tabsEl.scrollLeft -= 100;
+				}
+			}
+		});
+
+		$content.on('click', '.portable-infobox .wds-tabs__arrow-right', function () {
+			var tabsEl = $(this).siblings('.wds-tabs')[0];
+			if (tabsEl) {
+				if (tabsEl.scrollBy) {
+					tabsEl.scrollBy({ left: 100, behavior: 'smooth' });
+				} else {
+					tabsEl.scrollLeft += 100;
+				}
+			}
+		});
+
+		$content.on('click', '.portable-infobox .pi-collapse .pi-header:first-child', function () {
+			var $group = $(this).closest('.pi-collapse');
+			$group.toggleClass('pi-collapse-closed');
+			$(window).trigger('scroll');
+		});
+	}
+
+	mw.hook('wikipage.content').add(function ($content) {
+		init($content);
 	});
 })(window, jQuery);

@@ -21,7 +21,7 @@ use PortableInfobox\Services\PortableInfoboxRenderService;
 
 class PortableInfoboxParserTagController {
 	public const PARSER_TAG_VERSION = 2;
-	public const DEFAULT_THEME_NAME = 'default';
+	public const DEFAULT_THEME_NAME = 'wikia';
 	public const INFOBOX_THEME_PREFIX = 'pi-theme-';
 
 	private const PARSER_TAG_NAME = 'infobox';
@@ -219,8 +219,11 @@ class PortableInfoboxParserTagController {
 			}
 		}
 
+		global $wgPortableInfoboxDefaultTheme;
+		$defaultTheme = $wgPortableInfoboxDefaultTheme ?? self::DEFAULT_THEME_NAME;
+
 		// use default global theme if not present
-		$themes = $themes ?: [ self::DEFAULT_THEME_NAME ];
+		$themes = $themes ?: [ $defaultTheme ];
 
 		return array_map( static function ( $name ) {
 			return Sanitizer::escapeClass(

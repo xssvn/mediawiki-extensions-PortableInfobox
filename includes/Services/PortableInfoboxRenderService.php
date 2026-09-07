@@ -32,6 +32,8 @@ class PortableInfoboxRenderService {
 	public function renderInfobox(
 		array $infoboxdata, $theme, $layout, $accentColor, $accentColorText, $type, $itemName
 	) {
+		global $wgPortableInfoboxAddSearchAux, $wgPortableInfoboxAddNoExcerpt;
+
 		$this->inlineStyles = $this->getInlineStyles( $accentColor, $accentColorText );
 
 		$infoboxHtmlContent = $this->renderChildren( $infoboxdata );
@@ -43,6 +45,8 @@ class PortableInfoboxRenderService {
 				'layout' => $layout,
 				'type' => $type,
 				'item-name' => $itemName,
+				'searchaux' => !empty( $wgPortableInfoboxAddSearchAux ),
+				'noexcerpt' => !empty( $wgPortableInfoboxAddNoExcerpt ),
 			] );
 		} else {
 			$output = '';

@@ -1,3 +1,5 @@
+@import 'mediawiki.skin.variables.less';
+
 .prefixer( @property; @value; @prefixes: webkit, moz, ms; @unprefixed: true ) {
 	.prefixer-loop( @propety; @value; @prefixes; @i: length( @prefixes ) ) when ( @i > 0 ) {
 		@prefix: extract( @prefixes, @i );
@@ -103,6 +105,7 @@
 	width: @pi-width;
 	width: var( --pi-width );
 
+	&.pi-border-color,
 	.pi-border-color {
 		border-color: @pi-border-color;
 		border-color: var( --pi-border-color );
@@ -135,7 +138,8 @@
 		font-weight: bold;
 		line-height: 1.3;
 	}
-	.pi-media {
+	.pi-media,
+	.pi-image {
 		margin: 0;
 		max-width: 100%;
 		text-align: center;
@@ -159,6 +163,100 @@
 	}
 	>.pi-item:last-child {
 		border-bottom: 0;
+	}
+}
+
+.wds-tabber {
+	position: relative;
+	box-sizing: border-box;
+}
+
+.wds-tabs__wrapper {
+	.flexbox();
+	align-items: center;
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+
+	.portable-infobox & {
+		margin: 0;
+	}
+
+	.wds-tabs {
+		.flexbox();
+		flex-grow: 1;
+		min-width: 0;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		overflow-x: auto;
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	.wds-tabs__tab {
+		border-width: 1px;
+		border-style: solid;
+		border-color: @pi-secondary-background;
+		border-color: var( --pi-secondary-background );
+		box-sizing: border-box;
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		margin: -1px -1px 0 0;
+		max-width: 50%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		vertical-align: bottom;
+		white-space: nowrap;
+		padding: @pi-item-spacing;
+		padding: var( --pi-item-spacing );
+
+		&.wds-is-current {
+			background: @pi-secondary-background;
+			background: var( --pi-secondary-background );
+			font-weight: bold;
+		}
+	}
+
+	.wds-tabs__tab-label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.wds-tabs__arrow-left,
+	.wds-tabs__arrow-right {
+		cursor: pointer;
+		user-select: none;
+		flex-shrink: 0;
+
+		&.wds-is-disabled {
+			visibility: hidden;
+			pointer-events: none;
+		}
+	}
+
+	.wds-tabs__arrow-left {
+		.cdx-mixin-css-icon( @cdx-icon-previous, currentcolor, @size-icon-x-small );
+	}
+
+	.wds-tabs__arrow-right {
+		.cdx-mixin-css-icon( @cdx-icon-next, currentcolor, @size-icon-x-small );
+	}
+
+	.wds-tabs__arrow-left,
+	.wds-tabs__arrow-right {
+		display: none;
+	}
+
+	&.wds-is-scrollable {
+		.wds-tabs__arrow-left,
+		.wds-tabs__arrow-right {
+			display: inline-block;
+		}
 	}
 }
 
@@ -202,17 +300,28 @@
 	}
 }
 .client-js {
-	.pi-section-content {
+	.pi-section-content,
+	.wds-tab__content {
 		display: none;
 
-		&.pi-section-active {
-			display: block
+		&.pi-section-active,
+		&.wds-is-current {
+			display: block;
 		}
+	}
+}
+.client-nojs {
+	.wds-tabs__wrapper {
+		display: none;
+	}
+	.wds-tab__content {
+		display: block;
 	}
 }
 
 .pi {
-	&-media-collection {
+	&-media-collection,
+	&-image-collection {
 		overflow: hidden;
 		margin: 0;
 		&-tabs {
