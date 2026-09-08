@@ -77,7 +77,7 @@ class PortableInfoboxImagesHelper {
 			static function ( $image, $index ) {
 				$image['ref'] = $index + 1;
 
-				if ( empty( $image['caption'] ) ) {
+				if ( empty( $image['tabs'] ) && empty( $image['caption'] ) ) {
 					$image['caption'] = $image['name'];
 				}
 
@@ -86,6 +86,12 @@ class PortableInfoboxImagesHelper {
 			$images,
 			array_keys( $images )
 		);
+
+		foreach ( $images as $index => $image ) {
+			if ( !empty( $image['tabs'] ) ) {
+				$images[$index]['tabs'] = $this->extendImageCollectionData( $image['tabs'] );
+			}
+		}
 
 		$images[0]['isFirst'] = true;
 		return $images;

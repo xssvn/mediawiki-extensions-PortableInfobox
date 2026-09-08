@@ -104,6 +104,117 @@ class NodeMediaTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * @covers ::getTabberData
+	 */
+	public function testTabberNeueData() {
+		$input = '<div class="tabber tabber--init">' .
+			'<header class="tabber__header"><nav class="tabber__tabs">' .
+			'<a class="tabber__tab">Icon</a><a class="tabber__tab">View</a>' .
+			'</nav></header><div class="tabber__section">' .
+			'<div class="tabber__panel"><a href="/wiki/File:Foo.png">' .
+			'<img src="/images/Foo.png"></a></div>' .
+			'<div class="tabber__panel"><img src="/images/thumb/a/a7/Bar.png/300px-Bar.png"></div>' .
+			'</div></div>';
+		$expected = [
+			[
+				'label' => 'Icon',
+				'title' => 'Foo.png',
+			],
+			[
+				'label' => 'View',
+				'title' => 'Bar.png',
+			],
+		];
+		$this->assertEquals( $expected, NodeMedia::getTabberData( $input ) );
+	}
+
+	/**
+	 * @covers ::getTabberData
+	 */
+	public function testTabberNeueDataNested() {
+		$input = '<div class="tabber tabber--init"><header class="tabber__header"><nav class="tabber__tabs">'
+			. '<a class="tabber__tab">Modern</a><a class="tabber__tab">Legacy</a></nav></header>'
+			. '<div class="tabber__section"><div class="tabber__panel">'
+			. '<div class="tabber tabber--init"><header class="tabber__header"><nav class="tabber__tabs">'
+			. '<a class="tabber__tab">Current</a><a class="tabber__tab">Version 1</a></nav></header>'
+			. '<div class="tabber__section">'
+			. '<div class="tabber__panel"><img src="/images/Foo.png"></div>'
+			. '<div class="tabber__panel"><img src="/images/Bar.png"></div>'
+			. '</div></div></div>'
+			. '<div class="tabber__panel"><img src="/images/Baz.png"></div></div></div>';
+		$expected = [
+			[
+				'label' => 'Modern',
+				'tabs' => [
+					[
+						'label' => 'Current',
+						'title' => 'Foo.png',
+					],
+					[
+						'label' => 'Version 1',
+						'title' => 'Bar.png',
+					],
+				],
+			],
+			[
+				'label' => 'Legacy',
+				'title' => 'Baz.png',
+			],
+		];
+		$this->assertEquals( $expected, NodeMedia::getTabberData( $input ) );
+	}
+
+	/**
+	 * @covers ::getRawTabberData
+	 */
+	public function testRawTabberData() {
+		$input = "<tabber>\n|-|Icon = [[File:Foo.png]]\n" .
+			"|-|View = [[File:Bar.png|thumb]]\n</tabber>";
+		$expected = [
+			[
+				'label' => 'Icon',
+				'title' => 'Foo.png',
+			],
+			[
+				'label' => 'View',
+				'title' => 'Bar.png',
+			],
+		];
+		$this->assertEquals( $expected, NodeMedia::getRawTabberData( $input ) );
+		$this->assertEquals( [], NodeMedia::getRawTabberData( 'no tabber here' ) );
+		$this->assertEquals( [], NodeMedia::getRawTabberData( '' ) );
+	}
+
+	/**
+	 * @covers ::getRawTabberData
+	 */
+	public function testRawTabberDataNested() {
+		$input = "<tabber>\n|-|Modern = <tabber>\n|-|Current = [[File:Foo.png]]\n"
+			. "|-|Version 1 = [[File:Bar.png]]\n</tabber>\n"
+			. "|-|Legacy = [[File:Baz.png]]\n</tabber>";
+		$expected = [
+			[
+				'label' => 'Modern',
+				'tabs' => [
+					[
+						'label' => 'Current',
+						'title' => 'Foo.png',
+					],
+					[
+						'label' => 'Version 1',
+						'title' => 'Bar.png',
+					],
+				],
+			],
+			[
+				'label' => 'Legacy',
+				'title' => 'Baz.png',
+			],
+		];
+		$this->assertEquals( $expected, NodeMedia::getRawTabberData( $input ) );
+	}
+
+	/**
 	 * @covers ::getMarkers
 	 * @dataProvider markersProvider
 	 * @param $ext

@@ -38,6 +38,34 @@ class PortableInfoboxImagesHelperTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $expected, $result );
 	}
 
+	/**
+	 * @covers ::extendImageCollectionData
+	 */
+	public function testExtendImageCollectionDataNested() {
+		$images = [
+			[
+				'name' => 'Foo.png',
+				'source' => 'img',
+				'tabs' => [
+					[ 'name' => 'Bar.png', 'source' => 'img' ],
+				],
+			],
+			[ 'name' => 'Baz.png', 'source' => 'img' ],
+		];
+
+		$result = $this->helper->extendImageCollectionData( $images );
+
+		$this->assertSame( 1, $result[0]['ref'] );
+		$this->assertTrue( $result[0]['isFirst'] );
+		$this->assertArrayNotHasKey( 'caption', $result[0] );
+		$this->assertSame( 1, $result[0]['tabs'][0]['ref'] );
+		$this->assertTrue( $result[0]['tabs'][0]['isFirst'] );
+		$this->assertSame( 'Bar.png', $result[0]['tabs'][0]['caption'] );
+		$this->assertSame( 2, $result[1]['ref'] );
+		$this->assertSame( 'Baz.png', $result[1]['caption'] );
+		$this->assertArrayNotHasKey( 'isFirst', $result[1] );
+	}
+
 	public static function thumbnailSizesDataProvider() {
 		return [
 			[

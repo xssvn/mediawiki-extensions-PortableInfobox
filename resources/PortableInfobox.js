@@ -26,7 +26,12 @@
 
 		var $targetContent;
 		if (tabId) {
-			$targetContent = $tabber.find('#' + tabId);
+			$targetContent = $contents.filter('#' + tabId);
+		}
+		if (!$targetContent || !$targetContent.length) {
+			if (tabId) {
+				$targetContent = $tabber.find('#' + tabId);
+			}
 		}
 		if (!$targetContent || !$targetContent.length) {
 			if (dataRef !== undefined && dataRef !== false) {

@@ -28,6 +28,7 @@ class PortableInfoboxTemplateEngine {
 		'horizontal-group-content' => 'PortableInfoboxHorizontalGroupContent.hbs',
 		'navigation' => 'PortableInfoboxItemNavigation.hbs',
 		'media-collection' => 'PortableInfoboxItemMediaCollection.hbs',
+		'media-collection-nested' => 'PortableInfoboxItemMediaCollectionNested.hbs',
 		'panel' => 'PortableInfoboxPanel.hbs',
 		'xml-parse-error' => 'PortableInfoboxMarkupDebug.hbs',
 	];

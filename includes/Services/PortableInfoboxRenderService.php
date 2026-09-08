@@ -152,20 +152,51 @@ class PortableInfoboxRenderService {
 			return '';
 		}
 
-		if ( count( $data ) === 1 ) {
-			$data = $data[0];
-			$templateName = 'media';
-		} else {
-			// More than one image means image collection
-			$data = [
-				'images' => $data,
-				'source' => $data[0]['source'],
-				'item-name' => $data[0]['item-name']
-			];
-			$templateName = 'media-collection';
+		if ( count( $data ) === 1 && !isset( $data[0]['tabs'] ) ) {
+			return $this->render( 'media', $data[0] );
 		}
 
-		return $this->render( $templateName, $data );
+		return $this->renderMediaCollection(
+			$data,
+			$data[0]['source'] ?? null,
+			$data[0]['item-name'] ?? null
+		);
+	}
+
+	protected function renderMediaCollection( array $images, $source, $itemName ) {
+		$hasGroups = false;
+		foreach ( $images as $image ) {
+			if ( isset( $image['tabs'] ) ) {
+				$hasGroups = true;
+				break;
+			}
+		}
+
+		if ( !$hasGroups ) {
+			return $this->render( 'media-collection', [
+				'images' => $images,
+				'source' => $source,
+				'item-name' => $itemName
+			] );
+		}
+
+		$items = [];
+		foreach ( $images as $image ) {
+			if ( isset( $image['tabs'] ) ) {
+				$image['isGroup'] = true;
+				$image['label'] = $image['label'] ?? '';
+				$image['content'] = $this->renderMediaCollection( $image['tabs'], $source, $itemName );
+			} else {
+				$image['label'] = $image['caption'] ?? ( $image['name'] ?? '' );
+			}
+			$items[] = $image;
+		}
+
+		return $this->render( 'media-collection-nested', [
+			'items' => $items,
+			'source' => $source,
+			'item-name' => $itemName
+		] );
 	}
 
 	protected function renderTitle( array $data ) {

@@ -3,8 +3,10 @@
 namespace PortableInfobox\Tests\Services;
 
 use DOMDocument;
+use DOMXPath;
 use MediaWikiIntegrationTestCase;
 use PortableInfobox\Services\PortableInfoboxRenderService;
+use ReflectionClass;
 
 /**
  * @group PortableInfobox
@@ -2006,4 +2008,65 @@ class PortableInfoboxRenderServiceTest extends MediaWikiIntegrationTestCase {
 	}
 
 	// phpcs:enable
+
+	/**
+	 * @covers ::renderMedia
+	 * @covers ::renderMediaCollection
+	 */
+	public function testRenderNestedMediaCollection() {
+		$service = new PortableInfoboxRenderService();
+
+		$image = static function ( $url, $ref, $isFirst = false, $caption = 'caption' ) {
+			return [
+				'alt' => 'image alt',
+				'url' => $url,
+				'caption' => $caption,
+				'ref' => $ref,
+				'width' => '400',
+				'height' => '200',
+				'thumbnail' => $url,
+				'thumbnail2x' => $url,
+				'isImage' => true,
+				'source' => 'src',
+				'item-name' => null,
+			] + ( $isFirst ? [ 'isFirst' => true ] : [] );
+		};
+
+		$data = [
+			[
+				'label' => 'Modern',
+				'ref' => 1,
+				'isFirst' => true,
+				'source' => 'src',
+				'item-name' => null,
+				'tabs' => [ $image( 'http://inner.jpg', 1, true ) ],
+			],
+			$image( 'http://legacy.jpg', 2, false, 'Legacy' ),
+		];
+
+		$reflection = new ReflectionClass( $service );
+		$method = $reflection->getMethod( 'renderMedia' );
+		$html = $method->invoke( $service, $data );
+
+		$doc = new DOMDocument();
+		$libXmlErrorSetting = libxml_use_internal_errors( true );
+		$doc->loadHTML( $html );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $libXmlErrorSetting );
+		$xpath = new DOMXPath( $doc );
+
+		$collections = $xpath->query(
+			'//div[contains(concat(" ", normalize-space(@class), " "), " pi-image-collection ")]'
+		);
+		$this->assertSame( 2, $collections->length );
+
+		$labels = $xpath->query( '//div[contains(@class, "wds-tabs__tab-label")]' );
+		$this->assertSame( 3, $labels->length );
+		$this->assertSame( 'Modern', $labels->item( 0 )->textContent );
+		$this->assertSame( 'Legacy', $labels->item( 1 )->textContent );
+		$this->assertSame( 'caption', $labels->item( 2 )->textContent );
+
+		$figures = $xpath->query( '//figure[contains(@class, "pi-image")]' );
+		$this->assertSame( 2, $figures->length );
+	}
 }
