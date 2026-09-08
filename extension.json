@@ -1,12 +1,7 @@
 {
 	"name": "PortableInfobox",
 	"namemsg": "portable-infobox-name",
-	"author": [
-		"Universal Omega",
-		"Luqgreg (Łukasz K.)",
-		"..."
-	],
-	"url": "https://github.com/Universal-Omega/PortableInfobox",
+	"author": ["Universal Omega", "Luqgreg (Łukasz K.)", "..."],
 	"descriptionmsg": "portable-infobox-desc",
 	"version": "0.8",
 	"type": "parserhook",
@@ -16,7 +11,7 @@
 	},
 	"config": {
 		"AllInfoboxesExcludedSubpages": {
-			"value": [ "doc", "draft", "test" ]
+			"value": ["doc", "draft", "test"]
 		},
 		"PortableInfoboxCacheRenderers": {
 			"value": false
