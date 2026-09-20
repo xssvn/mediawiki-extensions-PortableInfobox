@@ -5,6 +5,7 @@ namespace PortableInfobox;
 use ImageGalleryBase;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\StripState;
 use MediaWiki\ResourceLoader\ResourceLoader;
 use MediaWiki\Revision\RenderedRevision;
 use MediaWiki\Title\Title;
@@ -31,6 +32,12 @@ class Hooks {
 				Parser::MARKER_SUFFIX,
 			$gallery
 		);
+
+		return true;
+	}
+
+	public static function onParserAfterParse( Parser $parser, string &$text, StripState $stripState ) {
+		PortableInfoboxDataBag::getInstance()->clear();
 
 		return true;
 	}

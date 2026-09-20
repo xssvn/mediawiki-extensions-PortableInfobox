@@ -64,7 +64,7 @@ class PortableInfoboxDataService {
 	/**
 	 * Returns infobox data, chain terminator method
 	 *
-	 * @return array in format [ [ 'data' => [], 'metadata' => [] ] or [] will be returned
+	 * @return array in format [ [ 'parser_tag_version' => int, 'images' => string[], 'metadata' => [] ] ] or []
 	 */
 	public function getData() {
 		$result = $this->get();
@@ -87,41 +87,26 @@ class PortableInfoboxDataService {
 	public function getImages() {
 		$images = [];
 		foreach ( $this->getData() as $infobox ) {
-			if ( is_array( $infobox['data'] ) ) {
-				$images = array_merge( $images, $this->getImageFromOneInfoboxData( $infobox['data'] ) );
+			if ( is_array( $infobox['images'] ?? null ) ) {
+				$images = array_merge( $images, $infobox['images'] );
 			}
 		}
 		return array_unique( $images );
 	}
 
-	/**
-	 * Get image list from single infobox data
-	 *
-	 * @return array
-	 */
-	private function getImageFromOneInfoboxData( $infoboxData ) {
+	public static function extract_image_keys( array $infoboxData ): array {
 		$images = [];
 		foreach ( $infoboxData as $field ) {
-			if ( $field['type'] === self::IMAGE_FIELD_TYPE && isset( $field['data'] ) ) {
-				$images = array_merge( $images, $this->getImagesFromOneNodeImageData( $field['data'] ) );
+			if ( ( $field['type'] ?? '' ) !== self::IMAGE_FIELD_TYPE || !isset( $field['data'] ) ) {
+				continue;
+			}
+			foreach ( $field['data'] as $image ) {
+				if ( !empty( $image['key'] ) ) {
+					$images[] = $image['key'];
+				}
 			}
 		}
-		return $images;
-	}
-
-	/**
-	 * Get image list from single NodeImage data
-	 *
-	 * @return array
-	 */
-	private function getImagesFromOneNodeImageData( $nodeImageData ) {
-		$images = [];
-		foreach ( $nodeImageData as $image ) {
-			if ( !empty( $image['key'] ) ) {
-				$images[] = $image['key'];
-			}
-		}
-		return $images;
+		return array_values( array_unique( $images ) );
 	}
 
 	/**
@@ -133,10 +118,11 @@ class PortableInfoboxDataService {
 	 * @return $this
 	 */
 	public function save( NodeInfobox $raw ) {
+		$data = $raw->getRenderData();
 		$stored = $this->get();
 		$stored[] = [
 			'parser_tag_version' => PortableInfoboxParserTagController::PARSER_TAG_VERSION,
-			'data' => $raw->getRenderData(),
+			'images' => self::extract_image_keys( $data ),
 			'metadata' => $raw->getMetadata()
 		];
 
@@ -187,10 +173,19 @@ class PortableInfoboxDataService {
 				$this->cachekey,
 				self::CACHE_TTL,
 				function () use ( $id ) {
-					return $this->reparseArticleIfNeeded(
-						json_decode( $this->propsProxy->get( $id, self::INFOBOXES_PROPERTY_NAME ), true )
-					);
-				}
+					$raw = $this->propsProxy->get( $id, self::INFOBOXES_PROPERTY_NAME );
+					if ( $raw === null || $raw === false || $raw === '' ) {
+						return null;
+					}
+					$decoded = json_decode( $raw, true );
+					if ( !is_array( $decoded ) ) {
+						// truncated or otherwise corrupt payload (page_props
+						// is a 65 kb blob); rebuild it from the page.
+						return $this->reparseArticle();
+					}
+					return $this->reparseArticleIfNeeded( $decoded );
+				},
+				[ 'lockTSE' => 30 ]
 			);
 		}
 

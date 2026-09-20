@@ -77,7 +77,7 @@ class PortableInfoboxTemplateEngine {
 						return self::$lightncandy::compile( file_get_contents( $path ), [
 							'flags' => self::$compileFlags
 						] );
-					}
+					}, [ 'lockTSE' => 30 ]
 				);
 			} else {
 				$template = self::$lightncandy::compile( file_get_contents( $path ), [

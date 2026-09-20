@@ -111,6 +111,7 @@
 	"Hooks": {
 		"ParserFirstCallInit": "PortableInfobox\\Controllers\\PortableInfoboxParserTagController::parserTagInit",
 		"AfterParserFetchFileAndTitle": "PortableInfobox\\Hooks::onAfterParserFetchFileAndTitle",
+		"ParserAfterParse": "PortableInfobox\\Hooks::onParserAfterParse",
 		"wgQueryPages": "PortableInfobox\\Hooks::onWgQueryPages",
 		"AllInfoboxesQueryRecached": "PortableInfobox\\Hooks::onAllInfoboxesQueryRecached",
 		"ArticlePurge": "PortableInfobox\\Hooks::onArticlePurge",

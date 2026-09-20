@@ -34,4 +34,9 @@ class PortableInfoboxDataBag {
 
 		return null;
 	}
+
+	/** the bag is a singleton, long-running processes (runJobs) would accumulate every parse's galleries. */
+	public function clear() {
+		$this->galleries = [];
+	}
 }

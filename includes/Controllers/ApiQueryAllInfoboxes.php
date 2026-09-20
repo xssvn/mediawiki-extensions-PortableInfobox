@@ -41,7 +41,7 @@ class ApiQueryAllInfoboxes extends ApiQueryBase {
 			}
 
 			return $out;
-		} );
+		}, [ 'lockTSE' => 30 ] );
 
 		foreach ( $data as $infobox ) {
 			$res->addValue( [ 'query', 'allinfoboxes' ], null, $infobox );

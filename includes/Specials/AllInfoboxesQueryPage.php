@@ -19,8 +19,7 @@ class AllInfoboxesQueryPage extends PageQueryPage {
 			'fields' => [
 				'namespace' => 'page_namespace',
 				'title' => 'page_title',
-				'value' => 'page_id',
-				'infoboxes' => 'pp_value'
+				'value' => 'page_id'
 			],
 			'conds' => [
 				'page_is_redirect' => 0,

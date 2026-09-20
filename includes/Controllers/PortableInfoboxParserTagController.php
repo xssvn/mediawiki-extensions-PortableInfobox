@@ -20,7 +20,7 @@ use PortableInfobox\Services\PortableInfoboxErrorRenderService;
 use PortableInfobox\Services\PortableInfoboxRenderService;
 
 class PortableInfoboxParserTagController {
-	public const PARSER_TAG_VERSION = 2;
+	public const PARSER_TAG_VERSION = 3;
 	public const DEFAULT_THEME_NAME = 'wikia';
 	public const INFOBOX_THEME_PREFIX = 'pi-theme-';
 
@@ -107,7 +107,7 @@ class PortableInfoboxParserTagController {
 
 		$data = $infoboxNode->getRenderData();
 		// save for later api usage
-		$this->saveToParserOutput( $parser->getOutput(), $infoboxNode );
+		$this->saveToParserOutput( $parser->getOutput(), $infoboxNode, $data );
 
 		return $data;
 	}
@@ -126,18 +126,23 @@ class PortableInfoboxParserTagController {
 		$markup = '<' . self::PARSER_TAG_NAME . '>' . $text . '</' . self::PARSER_TAG_NAME . '>';
 		$parserOutput = $parser->getOutput();
 
-		$parserOutput->addModuleStyles( [ 'ext.PortableInfobox.styles' ] );
-		$parserOutput->addModules( [ 'ext.PortableInfobox.scripts' ] );
+		$addModules = static function () use ( $parserOutput ) {
+			$parserOutput->addModuleStyles( [ 'ext.PortableInfobox.styles' ] );
+			$parserOutput->addModules( [ 'ext.PortableInfobox.scripts' ] );
+		};
 
 		try {
 			$renderedValue = $this->render( $markup, $parser, $frame, $params );
 		} catch ( UnimplementedNodeException $e ) {
+			$addModules();
 			return $this->handleError(
 				wfMessage( self::ERR_UNIMPLEMENTEDNODE, [ $e->getMessage() ] )->escaped()
 			);
 		} catch ( XmlMarkupParseErrorException $e ) {
+			$addModules();
 			return $this->handleXmlParseError( $e->getErrors(), $text );
 		} catch ( InvalidInfoboxParamsException $e ) {
+			$addModules();
 			return $this->handleError(
 				wfMessage( self::ERR_UNSUPPORTEDATTR, [ $e->getMessage() ] )->escaped()
 			);
@@ -149,10 +154,14 @@ class PortableInfoboxParserTagController {
 			->getLanguageConverter( $parser->getTargetLanguage() )
 			->convert( $renderedValue );
 
+		if ( $renderedValue !== '' ) {
+			$addModules();
+		}
+
 		return [ $renderedValue, 'markerType' => 'nowiki' ];
 	}
 
-	protected function saveToParserOutput( ParserOutput $parserOutput, NodeInfobox $raw ) {
+	protected function saveToParserOutput( ParserOutput $parserOutput, NodeInfobox $raw, array $data ) {
 		// parser output stores this in page_props table,
 		// therefore we can reuse the data in data provider service
 		// (see: PortableInfoboxDataService.class.php)
@@ -164,9 +173,11 @@ class PortableInfoboxParserTagController {
 
 		// When you modify this structure, remember to bump the version
 		// Version is checked in PortableInfoboxDataService::load()
+		// the rendered tree is not stored: page_props values are capped at
+		// 65 kb and the api only reads metadata.
 		$infoboxes[] = [
 			'parser_tag_version' => self::PARSER_TAG_VERSION,
-			'data' => $raw->getRenderData(),
+			'images' => PortableInfoboxDataService::extract_image_keys( $data ),
 			'metadata' => $raw->getMetadata()
 		];
 
