@@ -112,6 +112,8 @@
 		"ParserFirstCallInit": "PortableInfobox\\Controllers\\PortableInfoboxParserTagController::parserTagInit",
 		"AfterParserFetchFileAndTitle": "PortableInfobox\\Hooks::onAfterParserFetchFileAndTitle",
 		"ParserAfterParse": "PortableInfobox\\Hooks::onParserAfterParse",
+		"ParserBeforePreprocess": "PortableInfobox\\Parsoid\\PortableInfoboxHandler::onParserBeforePreprocess",
+		"ParserClearState": "PortableInfobox\\Parsoid\\PortableInfoboxHandler::onParserClearState",
 		"wgQueryPages": "PortableInfobox\\Hooks::onWgQueryPages",
 		"AllInfoboxesQueryRecached": "PortableInfobox\\Hooks::onAllInfoboxesQueryRecached",
 		"ArticlePurge": "PortableInfobox\\Hooks::onArticlePurge",
@@ -131,5 +133,16 @@
 	"APIListModules": {
 		"allinfoboxes": "PortableInfobox\\Controllers\\ApiQueryAllInfoboxes"
 	},
+	"ParsoidModules": [
+		{
+			"name": "PortableInfobox",
+			"tags": [
+				{
+					"name": "infobox",
+					"handler": "PortableInfobox\\Parsoid\\PortableInfoboxHandler"
+				}
+			]
+		}
+	],
 	"manifest_version": 2
 }
