@@ -24,7 +24,7 @@ class ApiQueryAllInfoboxes extends ApiQueryBase {
 
 	public function execute() {
 		$res = $this->getResult();
-		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 		$cachekey = $cache->makeKey( self::MCACHE_KEY );
 
 		$data = $cache->getWithSetCallback( $cachekey, self::CACHE_TTL, function () {

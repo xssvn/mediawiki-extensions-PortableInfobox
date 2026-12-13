@@ -2,7 +2,7 @@
 
 namespace PortableInfobox\Services\Helpers;
 
-use File;
+use MediaWiki\FileRepo\File\File;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 

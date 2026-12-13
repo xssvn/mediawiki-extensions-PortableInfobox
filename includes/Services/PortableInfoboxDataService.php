@@ -31,7 +31,7 @@ class PortableInfoboxDataService {
 		$this->title = $title;
 		$this->parsingHelper = new PortableInfoboxParsingHelper();
 		$this->propsProxy = new PagePropsProxy();
-		$this->memcached = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$this->memcached = MediaWikiServices::getInstance()->getWANObjectCache();
 		$this->cachekey = $this->memcached->makeKey(
 			__CLASS__,
 			$this->title->getArticleID(),

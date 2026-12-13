@@ -2,6 +2,8 @@
 
 namespace PortableInfobox\Tests\Services\Helpers;
 
+use MediaWiki\FileRepo\File\File;
+use MediaWiki\Media\ThumbnailImage;
 use MediaWikiIntegrationTestCase;
 use PortableInfobox\Services\Helpers\PortableInfoboxImagesHelper;
 
@@ -132,11 +134,11 @@ class PortableInfoboxImagesHelperTest extends MediaWikiIntegrationTestCase {
 			'width' => $resultDimensions['width'],
 			'height' => $resultDimensions['height']
 		];
-		$thumb = $this->getMockBuilder( 'ThumbnailImage' )
+		$thumb = $this->getMockBuilder( ThumbnailImage::class )
 			->disableOriginalConstructor()
 			->onlyMethods( [ 'isError', 'getUrl' ] )
 			->getMock();
-		$file = $this->getMockBuilder( 'File' )
+		$file = $this->getMockBuilder( File::class )
 			->disableOriginalConstructor()
 			->onlyMethods( [ 'exists', 'transform', 'getWidth', 'getHeight', 'getMediaType' ] )
 			->getMock();

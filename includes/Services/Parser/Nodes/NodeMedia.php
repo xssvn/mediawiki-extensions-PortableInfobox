@@ -4,7 +4,7 @@ namespace PortableInfobox\Services\Parser\Nodes;
 
 use DOMDocument;
 use DOMXpath;
-use File;
+use MediaWiki\FileRepo\File\File;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Title\Title;

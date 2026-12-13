@@ -36,7 +36,7 @@ class PortableInfoboxTemplateEngine {
 	public function __construct() {
 		self::$lightncandy ??= LightnCandy::class;
 		self::$compileFlags ??= self::$lightncandy::FLAG_BESTPERFORMANCE | self::$lightncandy::FLAG_PARENT | self::$lightncandy::FLAG_HANDLEBARS;
-		self::$memcache ??= MediaWikiServices::getInstance()->getMainWANObjectCache();
+		self::$memcache ??= MediaWikiServices::getInstance()->getWANObjectCache();
 	}
 
 	public static function getTemplatesDir() {

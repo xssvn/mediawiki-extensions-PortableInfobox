@@ -112,15 +112,21 @@ class MediaWikiParserService implements ExternalParser {
 		if ( method_exists(
 			ParserFileProcessingHookHandlers::class, 'onParserModifyImageHTML'
 		) ) {
-			$handler = new ParserFileProcessingHookHandlers(
-				$services->getMainConfig(),
-				$repoGroup,
-				$services->getMainWANObjectCache(),
-				$services->getHttpRequestFactory(),
-				$services->getConnectionProvider(),
-				$services->getTitleFactory(),
-				$services->getLinksMigration()
-			);
+			if ( $services->hasService( 'PageImages.PageImageCandidateProcessor' ) ) {
+				$handler = new ParserFileProcessingHookHandlers(
+					$services->getService( 'PageImages.PageImageCandidateProcessor' )
+				);
+			} else {
+				$handler = new ParserFileProcessingHookHandlers(
+					$services->getMainConfig(),
+					$repoGroup,
+					$services->getWANObjectCache(),
+					$services->getHttpRequestFactory(),
+					$services->getConnectionProvider(),
+					$services->getTitleFactory(),
+					$services->getLinksMigration()
+				);
+			}
 
 			$params = [
 				'handler' => $sizeParams,

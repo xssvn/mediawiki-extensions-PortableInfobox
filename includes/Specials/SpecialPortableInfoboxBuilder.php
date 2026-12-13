@@ -8,8 +8,11 @@ use OOUI\ProgressBarWidget;
 class SpecialPortableInfoboxBuilder extends SpecialPage {
 
 	public function __construct() {
-		$restriction = $this->getConfig()->get( 'NamespaceProtection' )[NS_TEMPLATE][0] ?? '';
-		parent::__construct( 'PortableInfoboxBuilder', $restriction );
+		parent::__construct( 'PortableInfoboxBuilder' );
+	}
+
+	public function getRestriction(): string {
+		return $this->getConfig()->get( 'NamespaceProtection' )[NS_TEMPLATE][0] ?? '';
 	}
 
 	public function execute( $par ) {

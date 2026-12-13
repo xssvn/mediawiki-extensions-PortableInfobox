@@ -2,14 +2,14 @@
 
 namespace PortableInfobox;
 
-use ImageGalleryBase;
+use MediaWiki\Gallery\ImageGalleryBase;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Page\Page;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\StripState;
 use MediaWiki\ResourceLoader\ResourceLoader;
 use MediaWiki\Revision\RenderedRevision;
 use MediaWiki\Title\Title;
-use Page;
 use PortableInfobox\Controllers\ApiQueryAllInfoboxes;
 use PortableInfobox\Services\Helpers\PortableInfoboxDataBag;
 use PortableInfobox\Services\PortableInfoboxDataService;
@@ -43,7 +43,7 @@ class Hooks {
 	}
 
 	public static function onAllInfoboxesQueryRecached() {
-		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
+		$cache = MediaWikiServices::getInstance()->getWANObjectCache();
 		$cache->delete( $cache->makeKey( ApiQueryAllInfoboxes::MCACHE_KEY ) );
 
 		return true;
