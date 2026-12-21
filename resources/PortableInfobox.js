@@ -24,21 +24,15 @@
 
 		$contents.removeClass('wds-is-current pi-section-active current');
 
-		var $targetContent;
+		var $targetContent = $();
 		if (tabId) {
-			$targetContent = $contents.filter('#' + tabId);
+			// parsoid deduplicates reused pi-tab-N ids and keeps the original in data-x-id
+			$targetContent = $contents.filter('#' + tabId + ', [data-x-id="' + tabId + '"]');
 		}
-		if (!$targetContent || !$targetContent.length) {
-			if (tabId) {
-				$targetContent = $tabber.find('#' + tabId);
-			}
+		if (!$targetContent.length && dataRef !== undefined && dataRef !== false) {
+			$targetContent = $contents.filter('[data-ref="' + dataRef + '"]');
 		}
-		if (!$targetContent || !$targetContent.length) {
-			if (dataRef !== undefined && dataRef !== false) {
-				$targetContent = $contents.filter('[data-ref="' + dataRef + '"]');
-			}
-		}
-		if (!$targetContent || !$targetContent.length) {
+		if (!$targetContent.length) {
 			$targetContent = $contents.eq(index);
 		}
 
