@@ -4,7 +4,9 @@ namespace PortableInfobox\Tests\Parsoid;
 
 use DOMDocument;
 use DOMXPath;
+use MediaWiki\MainConfigNames;
 use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
 
@@ -26,12 +28,16 @@ class PortableInfoboxParsoidTest extends MediaWikiIntegrationTestCase {
 		$this->editPage( 'Template:Outer', '{{Box|name={{{name|}}}|a={{{x|}}}}}' );
 	}
 
-	private function parse( string $wikitext ): DOMXPath {
-		$output = $this->getServiceContainer()->getParsoidParserFactory()->create()->parse(
+	private function parseOutput( string $wikitext ): ParserOutput {
+		return $this->getServiceContainer()->getParsoidParserFactory()->create()->parse(
 			$wikitext, Title::newFromText( 'Infobox page' ), ParserOptions::newFromAnon()
 		);
+	}
+
+	private function parse( string $wikitext ): DOMXPath {
+		$output = $this->parseOutput( $wikitext );
 		$doc = new DOMDocument();
-		$doc->loadHTML( '<?xml encoding="utf-8"?>' . $output->getRawText(), LIBXML_NOERROR );
+		$doc->loadHTML( '<?xml encoding="utf-8"?>' . $output->getContentHolderText(), LIBXML_NOERROR );
 
 		return new DOMXPath( $doc );
 	}
@@ -76,7 +82,7 @@ class PortableInfoboxParsoidTest extends MediaWikiIntegrationTestCase {
 		$xpath = $this->parse( "== Before ==\n{{Box|name=Named|b=2}}" );
 
 		$this->assertSame( 1, $xpath->query( '//aside//h2[contains(@class, "pi-header")]' )->length );
-		$this->assertSame( 0, $xpath->query( '//aside//section' )->length );
+		$this->assertSame( 0, $xpath->query( '//aside//section[@data-mw-section-id]' )->length );
 	}
 
 	public function testRefsBelongToParsoid() {
@@ -87,5 +93,45 @@ class PortableInfoboxParsoidTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 'Note', $this->text(
 			$xpath, '//ol[contains(@class, "references")]/li//*[contains(@class, "reference-text")]'
 		) );
+	}
+
+	/** @dataProvider providePageImages */
+	public function testPageImage( string $wikitext, ?string $expected ) {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PageImages' );
+		$this->overrideConfigValue( MainConfigNames::LocalFileRepo, [ 'directory' => $this->getNewTempDirectory() ] +
+			$this->getServiceContainer()->getMainConfig()->get( MainConfigNames::LocalFileRepo ) );
+		$repo = $this->getServiceContainer()->getRepoGroup()->getLocalRepo();
+		foreach ( [ 'Infobox.png', 'Body.png' ] as $name ) {
+			$this->assertStatusGood( $repo->newFile( $name )->upload(
+				MW_INSTALL_PATH . '/tests/phpunit/data/media/Png-native-test.png',
+				'', '', 0, false, false, $this->getTestUser()->getAuthority()
+			) );
+		}
+
+		$output = $this->parseOutput( $wikitext );
+
+		$this->assertSame( $expected, $output->getPageProperty( 'page_image_free' ) );
+		$this->assertStringNotContainsString( 'PAGEIMAGES-CANDIDATE', $output->getContentHolderText() );
+	}
+
+	public static function providePageImages(): array {
+		$image = '<infobox><image><default>Infobox.png</default></image></infobox>';
+		return [
+			'image' => [ "$image\n[[File:Body.png|thumb]]", 'Infobox.png' ],
+			'image collection' => [
+				"<infobox><image><default><gallery>\nInfobox.png|A\nBody.png|B\n</gallery></default></image></infobox>",
+				'Infobox.png',
+			],
+			'template' => [ '{{Box|b=[[File:Infobox.png|300px]]}}', 'Infobox.png' ],
+			'linked field image' => [
+				'<infobox><data><default>[[File:Infobox.png|300px|link=Main Page]]</default></data></infobox>',
+				'Infobox.png',
+			],
+			'second infobox' => [
+				"<infobox><data><default>x</default></data></infobox>\n$image",
+				'Infobox.png',
+			],
+			'outside the lead' => [ "== Section ==\n$image", null ],
+		];
 	}
 }

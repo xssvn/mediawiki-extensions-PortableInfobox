@@ -11,7 +11,9 @@ use PortableInfobox\Controllers\PortableInfoboxParserTagController;
 use PortableInfobox\Services\Helpers\PortableInfoboxDataBag;
 use Wikimedia\Parsoid\Config\PageConfig as IPageConfig;
 use Wikimedia\Parsoid\Core\DOMCompat;
+use Wikimedia\Parsoid\DOM\DocumentFragment;
 use Wikimedia\Parsoid\Ext\DOMDataUtils;
+use Wikimedia\Parsoid\Ext\DOMUtils;
 use Wikimedia\Parsoid\Ext\ExtensionTagHandler;
 use Wikimedia\Parsoid\Ext\ParsoidExtensionAPI;
 
@@ -51,7 +53,10 @@ class PortableInfoboxHandler extends ExtensionTagHandler {
 		PortableInfoboxDataBag::getInstance()->clear();
 		$parser->getOutput()->collectMetadata( $extApi->getMetadata() );
 
-		$fragment = $extApi->htmlToDom( trim( $html ) );
+		$fragment = $extApi->htmlToDom( preg_replace(
+			'/<!--MW-PAGEIMAGES-CANDIDATE-(\d+)-->/', '<span data-pi-image="$1"></span>', trim( $html )
+		) );
+		self::markPageImages( $fragment, $parser->getOutput()->getExtensionData( 'pageImages' ) ?? [] );
 		// marked as literal html, otherwise parsoid wraps the infobox headings into page sections.
 		foreach ( DOMCompat::querySelectorAll( $fragment, 'h2, h3' ) as $heading ) {
 			DOMDataUtils::getDataParsoid( $heading )->stx = 'html';
@@ -69,6 +74,30 @@ class PortableInfoboxHandler extends ExtensionTagHandler {
 		}
 
 		return $fragment;
+	}
+
+	/**
+	 * pageimages' comments only work in the legacy parser, under parsoid it looks for media elements
+	 * with a resource, which neither infobox images nor legacy-parsed wikitext images are.
+	 */
+	private static function markPageImages( DocumentFragment $fragment, array $candidates ): void {
+		foreach ( DOMCompat::querySelectorAll( $fragment, 'span[data-pi-image]' ) as $marker ) {
+			$media = DOMCompat::getPreviousElementSibling( $marker );
+			$candidate = $candidates[(int)DOMCompat::getAttribute( $marker, 'data-pi-image' )];
+			if ( $media && DOMUtils::nodeName( $media ) === 'img' ) {
+				DOMCompat::getClassList( $media )->add( 'mw-file-element' );
+				// not on the figure, where core's media styles would hide the caption.
+				$media->parentNode->setAttribute( 'typeof', 'mw:File' );
+			} else {
+				$media = $media ? DOMCompat::querySelector( $media, '.mw-file-element' ) : null;
+			}
+			if ( $media ) {
+				$media->setAttribute( 'resource', './File:' . $candidate['filename'] );
+				$media->setAttribute( 'data-file-width', (string)$candidate['fullwidth'] );
+				$media->setAttribute( 'data-file-height', (string)$candidate['fullheight'] );
+			}
+			$marker->parentNode->removeChild( $marker );
+		}
 	}
 
 	private static function takeCaptured( string $src ): ?string {
